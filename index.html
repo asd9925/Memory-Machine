@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Machine</title>
+</head>
+<body>
+    <div class="top-of-page">
+    <div class="titles">
+            <h1 class="main-title">Memory Machine</h1>
+            <h3 class="second-title">New York University Summer 2025</h3>
+        </div>
+        </div>
+
+        <p>A memory capturing-experience inspired by a traditional photo booth for my peers to commemorate the first five weeks of our program spent together in New York City before our remote Fall semester. Designed to evoke nostalgia among the cohort and provide participants with a physical memory to take home. This booth blends digital interaction with a physical computing element, combining both p5.js and Arduino.</p>
+
+        <p>In addition to the p5.js web editor and an Arduino, this project also uses a thermal printer. Originally, the thermal printer was intended to connect directly to the Arduino, but I could not source an Arduino-compatible thermal printer in time. So I pivoted to a standard thermal printer that connects to my computer via Bluetooth or USB.</p>
+
+        <figure class="image-container">
+        <img class="img1" src="sketch.jpeg" alt="Image of my original schematic/sketch">
+        <figcaption class="caption1">Original sketch of Arduino to thermal printer connection</figcaption>
+        </figure>
+
+        <p>The p5.js sketch includes four screens for users to navigate through. They can begin by "Choosing their memory", in which they have three backgrounds to select from for the background of their photo strip, each a different location on our floor. After selecting their memory users will proceed to the photo taking screen, where they can push the physical button wired to my breadboard to trigger a countdown from three, with synchronized tones from the Arduino. When the countdown reaches zero, the webcam captures a photo. After three photos are taken, the user is directed to screen four, where their images appear on their chosen background. Users can now add a title or caption, then click "Save your memory" to save their file to the computer, and print it on the thermal printer.</p>
+
+        <figure class="image-container">
+        <img class="img1" src="img10.jpeg" alt="Image of multiple test strips from the thermal printer">
+        <figcaption class="caption1">Test strips from the thermal printer (lots of debugging to get it right)</figcaption>
+        </figure>
+
+        <div class="list">
+        <h3 class="list-title">Interactions and functionalities:</h3>
+        <ul>
+            <li>Background selection: users can choose from three different backgrounds</li>
+            <li>Push button: starts the visual countdown</li>
+            <li>Countdown tones: generated in Arduino, with distinct pitches for each number to give auditory feedback</li>
+            <li>On-screen countdown: mirrors the tones visually</li>
+            <li>Camera capture: three photos are taken, separated by countdown sequences</li>
+            <li>Printing: produces a tangible copy of the final photo strip</li>
+        </ul>
+        </div>
+
+        <p>I began the physical computing aspect by wiring my push button to a breadboard. I programmed the Arduino to read the button input on a specific digital pin, and used the p5.js Web Serial to establish communication between Arduino and p5.js.This allows Arduino to send button press data to p5.js, and p5.js to send countdown numbers back to Arduino to trigger the correct tones. I then wired a small speaker to the breadboard and programmed tone frequencies in Arduino, using if statements to map each countdown number to its distinct pitch. In p5.js, I used additional if statements to coordinate the countdown timing and trigger the photo captures.</p>
+
+        <figure class="image-container">
+        <img class="img1" src="img2.jpeg" alt="Image of my computer the first time I got the push button to trigger the countdown and capture a photo">
+        <figcaption class="caption1">The first time the push button successfully triggered the countdown</figcaption>
+        </figure>
+
+        <p>Once everything was working correctly, I designed a custom housing for the breadboard in Rhino, and exported the model as an STL file into the 3D printing software to generate the G-code. It took around six hours for the full housing to print. For the lid, I used the laser cutter to create the shape in wood, cut openings for the push button and speaker wires with an X-acto knife, and painted it dark purple to match the New York University themed aesthetic.</p>
+
+        <figure class="image-container">
+        <img class="img1" src="img3.jpeg" alt="Screenshot of designing the breadboard housing in Rhino">
+        <figcaption class="caption1">3D modeling the breadboard housing in Rhino</figcaption>
+        </figure>
+
+        <figure class="image-container">
+        <img class="img1" src="img4.jpeg" alt="Image of breadboard housing 3D printing">
+        <figcaption class="caption1">3D printing the breadboard housing</figcaption>
+        </figure>
+
+        <figure class="image-container">
+        <img class="img1" src="img5.jpeg" alt="Image of the breadboard inside the housing with push button wired to Arduino">
+        <figcaption class="caption1">Breadboard with push button wired to Arduino inside the housing</figcaption>
+        </figure>
+
+        <figure class="image-container">
+        <img class="img1" src="img6.jpeg" alt="Image of the the completed breadboard housing with the push button visible and wiring hidden">
+        <figcaption class="caption1">Final custom breadboard housing</figcaption>
+        </figure>
+
+        <p>For the booth itself, I arranged three large whiteboards to form walls and covered them in dark purple fabric. Inside, I placed a table to hold my laptop and breadboard, and outside I set up another table for my thermal printer. Two stools faced the laptop to create a seating area for participants.</p>
+
+        <figure class="image-container">
+        <img class="img1" src="img7.jpeg" alt="Image of the setup for the showcase, including the booth and thermal printer">
+        <figcaption class="caption1">Showcase set up of the booth</figcaption>
+        </figure>
+
+        <figure class="image-container">
+        <img class="img1" src="img8.jpeg" alt="Image of the setup for the showcase, including my laptop and push button">
+        <figcaption class="caption1">Showcase set up of the booth</figcaption>
+        </figure>
+
+        <p>During the showcase, I was happy to see how my cohort engaged with the booth. Participants enjoyed posing with friends, experimenting with backgrounds, and leaving with a printed memento. Everyone was surprised at how quickly their photo strip printed. Overall, the combination of user input, auditory tones, and visual cues successfully guided users through the experience to create a sense of playful nostalgia.</p>
+
+        <figure class="image-container">
+        <img class="img1" src="img9.jpeg" alt="Image from the showcase of a photo strip printing on the thermal printer">
+        <figcaption class="caption1">Photo strip printing on the thermal printer</figcaption>
+        </figure>
+
+        <figure class="image-container">
+        <img class="img1" src="img11.jpeg" alt="Image of engagement at the showcase">
+        <figcaption class="caption1">Participant engagement at the showcase</figcaption>
+        </figure>
+
+        <figure class="video-container">
+        <video src="video1.mp4" controls class="video" class="video"></video>
+        <figcaption class="caption1">Users typing a caption and printing their photo strip</figcaption>
+        </figure>
+
+    <link rel="stylesheet" href="style.css">
+</body>
+</html>
